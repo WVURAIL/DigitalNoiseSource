@@ -38,7 +38,7 @@ SD card image for this board/project --> <Copy the image from card, upload it re
 ## About this project 
 This repository contains design for Gaussian Noise Transmitter which transmits 1228.8MHz wide Gaussian noise that is sampled at 3.6864GHz, defining nyquist boundary at 1.8432GHz and Carrier frequency (Fc) = 900MHz targeting observing band ~300-1500MHz. DAC tile 229 (port DAC A) is in use for broadcasting the signal from the board. The firmware is designed to use external 10MHz timing reference. 
 
-Rest of the firmware specific details are given in the python notebook written to program the board: [dns_notebook](https://github.com/WVURAIL/Digital_Noise_Source/blob/main/digital_cal_source/notebooks/dns_notebook.ipynb)
+Rest of the firmware specific details are given in the python notebook written to program the board: [dns_notebook](https://github.com/WVURAIL/DigitalNoiseSource/blob/main/digital_cal_source/notebooks/dns_notebook.ipynb)
 
 The run-time parameter reconfiguration is possible for the following parameters through same notebook code:
 
@@ -57,7 +57,7 @@ Addition to make: "Add snippet of DNS notebook"
 
 ## Regenerating Vivado project from .tcl file 
 
-1. Browse to https://github.com/WVURAIL/Digital_Noise_Source/digital_cal_source 
+1. Browse to https://github.com/WVURAIL/DigitalNoiseSource/tree/main/digital_cal_source 
 
 2. Clone the repository on your local machine. 
 
@@ -94,9 +94,9 @@ Follow the instructions to upload corresponding project files to SD card:
 1. .bit file 
 2. .hwh file 
 3. dns_notebook (you can also write your own)
-bitstream and hardware definition files for this project are also available [here](https://github.com/WVURAIL/Digital_Noise_Source/tree/main/digital_cal_source/bitstream_files)
+bitstream and hardware definition files for this project are also available [here](https://github.com/WVURAIL/DigitalNoiseSource/tree/main/digital_cal_source/bitstream_files)
 
--- Make subdirectory for overlay files: and add all the files from [here](https://github.com/WVURAIL/Digital_Noise_Source/tree/main/digital_cal_source/rfsoc_radio)
+-- Make subdirectory for overlay files: and add all the files from [here](https://github.com/WVURAIL/DigitalNoiseSource/tree/main/digital_cal_source/rfsoc_radio)
 
--- Once done and all files are on-board, run code cell in [dns_notebook](https://github.com/WVURAIL/Digital_Noise_Source/blob/main/digital_cal_source/notebooks/dns_notebook.ipynb) -->
+-- Once done and all files are on-board, run code cell in [dns_notebook](https://github.com/WVURAIL/DigitalNoiseSource/blob/main/digital_cal_source/notebooks/dns_notebook.ipynb) -->
 <Provide snippet of the code>
