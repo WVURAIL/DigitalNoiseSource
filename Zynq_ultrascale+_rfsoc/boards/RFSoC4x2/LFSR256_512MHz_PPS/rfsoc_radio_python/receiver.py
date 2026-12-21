@@ -25,7 +25,7 @@ class Receiver():
 
         def terminal_callback():
             frame = self.frame
-            payload = np.where(frame["payload"] > 127, 0, frame["payload"]).tostring().decode('ascii')
+            payload = np.where(frame["payload"] > 127, 0, frame["payload"]).tobytes().decode('ascii')
             if self._debug:
                 data = 'Header: ' + str({i:frame[i] for i in frame if i!="payload"}) \
                 + '\rPayload: ' + payload + '\r\r'
