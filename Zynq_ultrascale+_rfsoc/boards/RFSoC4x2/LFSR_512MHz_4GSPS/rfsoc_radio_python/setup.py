@@ -1,6 +1,5 @@
 import os
 import shutil
-from distutils.dir_util import copy_tree
 
 from setuptools import find_packages, setup
 
@@ -26,7 +25,7 @@ def check_env():
 def copy_overlays():
     src_ol_dir = os.path.join(repo_board_folder, 'bitstream')
     dst_ol_dir = os.path.join(package_name, 'bitstream')
-    copy_tree(src_ol_dir, dst_ol_dir)
+    shutil.copytree(src_ol_dir, dst_ol_dir, dirs_exist_ok=True)
     data_files.extend(
         [os.path.join("..", dst_ol_dir, f) for f in os.listdir(dst_ol_dir)])
 
@@ -36,24 +35,24 @@ def copy_notebooks():
     dst_nb_dir = os.path.join(board_project_dir)
     if os.path.exists(dst_nb_dir):
         shutil.rmtree(dst_nb_dir)
-    copy_tree(src_nb_dir, dst_nb_dir)
+    shutil.copytree(src_nb_dir, dst_nb_dir, dirs_exist_ok=True)
 
 def copy_common_images():
     src_cm_dir = os.path.join(f'boards/common/', 'images')
     dst_cm_dir = os.path.join(board_project_dir, 'images')
-    copy_tree(src_cm_dir, dst_cm_dir)
+    shutil.copytree(src_cm_dir, dst_cm_dir, dirs_exist_ok=True)
 
 def copy_common_notebooks():
     src_cm_dir = os.path.join(f'boards/common/', 'notebooks')
     dst_cm_dir = os.path.join(board_project_dir)
-    copy_tree(src_cm_dir, dst_cm_dir)
+    shutil.copytree(src_cm_dir, dst_cm_dir, dirs_exist_ok=True)
 
 # copy xrfclk file to python package (gen3 devices only)
 def copy_xrfclk():
     src_at_dir = os.path.join(repo_board_folder, 'xrfclk')
     if os.path.exists(src_at_dir):
         dst_at_dir = os.path.join('xrfclk')
-        copy_tree(src_at_dir, dst_at_dir)
+        shutil.copytree(src_at_dir, dst_at_dir, dirs_exist_ok=True)
         data_files.extend(
             [os.path.join("..", dst_at_dir, f) for f in os.listdir(dst_at_dir)])
 
