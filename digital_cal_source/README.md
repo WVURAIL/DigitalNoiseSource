@@ -20,16 +20,17 @@ Downgrading versions is not supported, only older --> newer is expected to work.
 
 The main risk is IP cores --> IP may get upgraded, change behavior, or be deprecated, so you must re-validate synthesis/implementation after migration. 
 
-Here’s a table of the recommended Vivado versions for common PYNQ releases (for building overlays/bitstreams that match each SD image):
-| PYNQ release | Recommended Vivado version |
-|--------------|---------------------------|
-| v2.3         | Vivado 2018.2             |
-| v2.4         | Vivado 2018.2             |
-| v2.5 / 2.5.1 | Vivado 2018.3             |
-| v2.6         | Vivado 2020.1             |
-| v2.7         | Vivado 2020.2             |
-| v3.0 / 3.0.1 | Vivado 2022.1–2022.2      |
-| v3.1         | Vivado 2022.1+ (3.x)      |
+Vivado version that each PYNQ release's overlays were built with, from the [PYNQ changelog](https://pynq.readthedocs.io/en/latest/changelog.html) (use it to build overlays/bitstreams that match each SD image):
+| PYNQ release | Vivado version |
+|--------------|----------------|
+| v2.3         | Vivado 2018.2  |
+| v2.4         | Vivado 2018.3  |
+| v2.5 / 2.5.1 | Vivado 2019.1  |
+| v2.6         | Vivado 2020.1  |
+| v2.7         | Vivado 2020.2  |
+| v3.0 / 3.0.1 | Vivado 2022.1  |
+| v3.1 / 3.1.2 | Vivado 2024.1  |
+| v4.0         | Vivado 2025.2 (images only for ZCU104 and VCK190) |
 
 For this project, we target **PYNQ v2.7**, so all hardware should be built with **Vivado 2020.2**; avoid significantly newer versions unless you are willing to set **ignore_version=True** in overlay.py and debug potential IP mismatches.
 
