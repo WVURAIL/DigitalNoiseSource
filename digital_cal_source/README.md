@@ -3,11 +3,11 @@ This repository is compatible with following versions of pynq images, design sof
 
 [PYNQ image v2.7](https://www.pynq.io/boards.html)
 
-[Vivado 2020.2](https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools/archive.html)
+[Vivado 2020.2](https://www.amd.com/en/support/downloads/adaptive-socs-and-fpgas/development-tools/2020-2.html)
 
 [MATLAB R2020a](https://www.mathworks.com/downloads)
 
-System Generator for DSP ([MATLAB R2020a](https://www.mathworks.com/downloads) with [Vivado Design Suite 2020.2](https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools/archive.html))
+System Generator for DSP ([MATLAB R2020a](https://www.mathworks.com/downloads) with [Vivado Design Suite 2020.2](https://www.amd.com/en/support/downloads/adaptive-socs-and-fpgas/development-tools/2020-2.html))
 
 [RFSoC4x2](https://www.rfsoc-pynq.io)
 
