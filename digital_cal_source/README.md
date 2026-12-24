@@ -3,11 +3,11 @@ This repository is compatible with following versions of pynq images, design sof
 
 [PYNQ image v2.7](https://www.pynq.io/boards.html)
 
-[Vivado 2020.2](https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools/archive.html)
+[Vivado 2020.2](https://www.amd.com/en/support/downloads/adaptive-socs-and-fpgas/development-tools/2020-2.html)
 
 [MATLAB R2020a](https://www.mathworks.com/downloads)
 
-System Generator for DSP ([MATLAB R2020a](https://www.mathworks.com/downloads) with [Vivado Design Suite 2020.2](https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools/archive.html))
+System Generator for DSP ([MATLAB R2020a](https://www.mathworks.com/downloads) with [Vivado Design Suite 2020.2](https://www.amd.com/en/support/downloads/adaptive-socs-and-fpgas/development-tools/2020-2.html))
 
 [RFSoC4x2](https://www.rfsoc-pynq.io)
 
@@ -20,16 +20,17 @@ Downgrading versions is not supported, only older --> newer is expected to work.
 
 The main risk is IP cores --> IP may get upgraded, change behavior, or be deprecated, so you must re-validate synthesis/implementation after migration. 
 
-Here’s a table of the recommended Vivado versions for common PYNQ releases (for building overlays/bitstreams that match each SD image):
-| PYNQ release | Recommended Vivado version |
-|--------------|---------------------------|
-| v2.3         | Vivado 2018.2             |
-| v2.4         | Vivado 2018.2             |
-| v2.5 / 2.5.1 | Vivado 2018.3             |
-| v2.6         | Vivado 2020.1             |
-| v2.7         | Vivado 2020.2             |
-| v3.0 / 3.0.1 | Vivado 2022.1–2022.2      |
-| v3.1         | Vivado 2022.1+ (3.x)      |
+Vivado version that each PYNQ release's overlays were built with, from the [PYNQ changelog](https://pynq.readthedocs.io/en/latest/changelog.html) (use it to build overlays/bitstreams that match each SD image):
+| PYNQ release | Vivado version |
+|--------------|----------------|
+| v2.3         | Vivado 2018.2  |
+| v2.4         | Vivado 2018.3  |
+| v2.5 / 2.5.1 | Vivado 2019.1  |
+| v2.6         | Vivado 2020.1  |
+| v2.7         | Vivado 2020.2  |
+| v3.0 / 3.0.1 | Vivado 2022.1  |
+| v3.1 / 3.1.2 | Vivado 2024.1  |
+| v4.0         | Vivado 2025.2 (images only for ZCU104 and VCK190) |
 
 For this project, we target **PYNQ v2.7**, so all hardware should be built with **Vivado 2020.2**; avoid significantly newer versions unless you are willing to set **ignore_version=True** in overlay.py and debug potential IP mismatches.
 
@@ -38,7 +39,7 @@ SD card image for this board/project --> <Copy the image from card, upload it re
 ## About this project 
 This repository contains design for Gaussian Noise Transmitter which transmits 1228.8MHz wide Gaussian noise that is sampled at 3.6864GHz, defining nyquist boundary at 1.8432GHz and Carrier frequency (Fc) = 900MHz targeting observing band ~300-1500MHz. DAC tile 229 (port DAC A) is in use for broadcasting the signal from the board. The firmware is designed to use external 10MHz timing reference. 
 
-Rest of the firmware specific details are given in the python notebook written to program the board: [dns_notebook](https://github.com/WVURAIL/Digital_Noise_Source/blob/main/digital_cal_source/notebooks/dns_notebook.ipynb)
+Rest of the firmware specific details are given in the python notebook written to program the board: [dns_notebook](https://github.com/WVURAIL/DigitalNoiseSource/blob/main/digital_cal_source/notebooks/dns_notebook.ipynb)
 
 The run-time parameter reconfiguration is possible for the following parameters through same notebook code:
 
@@ -57,7 +58,7 @@ Addition to make: "Add snippet of DNS notebook"
 
 ## Regenerating Vivado project from .tcl file 
 
-1. Browse to https://github.com/WVURAIL/Digital_Noise_Source/digital_cal_source 
+1. Browse to https://github.com/WVURAIL/DigitalNoiseSource/tree/main/digital_cal_source 
 
 2. Clone the repository on your local machine. 
 
@@ -94,9 +95,9 @@ Follow the instructions to upload corresponding project files to SD card:
 1. .bit file 
 2. .hwh file 
 3. dns_notebook (you can also write your own)
-bitstream and hardware definition files for this project are also available [here](https://github.com/WVURAIL/Digital_Noise_Source/tree/main/digital_cal_source/bitstream_files)
+bitstream and hardware definition files for this project are also available [here](https://github.com/WVURAIL/DigitalNoiseSource/tree/main/digital_cal_source/bitstream_files)
 
--- Make subdirectory for overlay files: and add all the files from [here](https://github.com/WVURAIL/Digital_Noise_Source/tree/main/digital_cal_source/rfsoc_radio)
+-- Make subdirectory for overlay files: and add all the files from [here](https://github.com/WVURAIL/DigitalNoiseSource/tree/main/digital_cal_source/rfsoc_radio)
 
--- Once done and all files are on-board, run code cell in [dns_notebook](https://github.com/WVURAIL/Digital_Noise_Source/blob/main/digital_cal_source/notebooks/dns_notebook.ipynb) -->
+-- Once done and all files are on-board, run code cell in [dns_notebook](https://github.com/WVURAIL/DigitalNoiseSource/blob/main/digital_cal_source/notebooks/dns_notebook.ipynb) -->
 <Provide snippet of the code>
