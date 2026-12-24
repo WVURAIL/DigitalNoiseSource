@@ -62,7 +62,25 @@ This repository accompanies https://arxiv.org/abs/2604.09859. The `data_analysis
 
 ## Installation / dependencies
 
+The notebooks were last run with these versions:
+
 python: 3.9.10 | numpy: 1.22.4 | scipy: 1.13.1 | pandas: 2.1.1 | matplotlib: 3.5.1 | h5py: 3.8.0 | allantools: 2024.04 | scikit-rf: 1.1.0 | psutil: 5.9.6 | pytz: 2023.3.post1 | PyYAML: 6.0.1 | pygeodesy: 25.12.31
+
+They should also work with Python 3.12 or newer and current releases of the same packages, except pandas, which must stay below version 3:
+
+```sh
+pip install numpy scipy "pandas<3" matplotlib h5py allantools scikit-rf psutil pytz PyYAML pygeodesy
+```
+
+With pandas 3, `corr_data_noise_source_kbb.ipynb` gets wrong times from the dates in a lock log.
+
+Some notebooks need more packages:
+
+- `dns_vdif_data_kbb.ipynb`: `astropy` and `baseband`
+- `corr_data_noise_source_kbb.ipynb`: `wfdb`
+- `crs_corr_anechoic_chamber_drone_data_analysis.ipynb` and `crs_corr_gbo_data_analysis_NWNE_first_grid.ipynb`: `ipympl`
+
+Python 3.12 and newer print `SyntaxWarning: invalid escape sequence` for a few plot labels; the labels come out the same.
 
 Some scripts depend on internal modules also in this repo (`rawice.py`, `time_utils.py`)  — no separate installation needed, just ensure they're on your `PYTHONPATH` or run notebooks from the repo root.
 
